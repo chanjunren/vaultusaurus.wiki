@@ -55,9 +55,9 @@ const config: Config = {
 
 > You can refer to a working example at https://github.com/chanjunren/chanjunren.github.io/blob/master/www/docusaurus.config.ts
 
-### Rendering Local Graph
+## Rendering Local Graph
 
-> [!NOTE]
+> [!IMPORTANT]
 > 
 > You can render this whereever you like, for me, I [swizzled](https://docusaurus.io/docs/swizzling) docusaurus's TOC component and added the graph there
 

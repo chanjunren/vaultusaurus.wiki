@@ -5,4 +5,6 @@ A markdown-based app for organizing notes with powerful linking and graph visual
 Docusaurus is a static site generator that makes building documentation websites simple and efficient.
 
 ## Vaultusaurus
-I built Vaultusaurus to integrate Obsidian's note-taking and graph features into a Docusaurus site, allowing me to easily display and reference my notes online.
+I built Vaultusaurus to integrate Obsidian's note-taking and graph features into a Docusaurus site, allowing me to easily display and reference my notes online
+
+Feel free to see how it is used over [here](https://chanjunren.github.io)!
