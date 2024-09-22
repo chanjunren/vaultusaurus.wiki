@@ -1,11 +1,13 @@
 ## Install `vaultusaurus`
+
 ```bash
 npm i vaultusaurus
 ```
 
 ## Updating `docusaurus.config.ts` or `docusaurus.config.js`
 
-Import necessary modules
+1. Import necessary modules
+
 ```typescript
 import {
   docusaurusPluginVaultusaurus,
@@ -14,7 +16,8 @@ import {
 } from "vaultusaurus";
 ```
 
-Add `remarkVaultusaurus` to `beforeDefaultRemarkPlugins`
+2. Add `remarkVaultusaurus` to `beforeDefaultRemarkPlugins`
+
 ```typescript
 {
     ...
@@ -40,7 +43,8 @@ Add `remarkVaultusaurus` to `beforeDefaultRemarkPlugins`
 > [!NOTE]
 > Refer to https://docusaurus.io/docs/markdown-features/plugins for more details
 
-Add `docusaurusThemeVaultusaurus` to `themes` and `docusaurusPluginVaultusaurus` to `plugins`
+3. Add `docusaurusPluginVaultusaurus` to `plugins`
+
 ```typescript
 const config: Config = {
   ...
@@ -48,7 +52,6 @@ const config: Config = {
     ...
     docusaurusPluginVaultusaurus,
   ]
-  themes: [docusaurusThemeVaultusaurus],
   ...
 }
 ```
@@ -57,35 +60,29 @@ const config: Config = {
 
 ## Rendering Local Graph
 
-> [!IMPORTANT]
-> 
+> [!TIP]
+>
 > You can render this whereever you like, for me, I [swizzled](https://docusaurus.io/docs/swizzling) docusaurus's TOC component and added the graph there
 
+> [!IMPORTANT]
+>
+> `LocalGraph` must be wrapped in Docusaurus's [BrowserOnly](https://docusaurus.io/docs/docusaurus-core#browseronly) component
+
 ```typescript
-import type { Props } from "@theme/TOC";
-import TOCItems from "@theme/TOCItems";
-import clsx from "clsx";
+import BrowserOnly from "@docusaurus/BrowserOnly";
+import type { WrapperProps } from "@docusaurus/types";
+import TOC from "@theme-original/TOC";
+import LocalGraph from "@theme/LocalGraph";
+import type TOCType from "@theme/TOC";
 
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import { LocalGraph } from "@site/vaultusaurus/src/theme/components";
-import styles from "./styles.module.css";
+type Props = WrapperProps<typeof TOCType>;
 
-// Using a custom className
-// This prevents TOCInline/TOCCollapsible getting highlighted by mistake
-const LINK_CLASS_NAME = "table-of-contents__link toc-highlight";
-const LINK_ACTIVE_CLASS_NAME = "table-of-contents__link--active";
-
-export default function TOC({ className, ...props }: Props): JSX.Element {
-  useDocusaurusContext;
+export default function TOCWrapper(props: Props): JSX.Element {
   return (
-    <div className={clsx(styles.tableOfContents, "thin-scrollbar", className)}>
-      <LocalGraph />
-      <TOCItems
-        {...props}
-        linkClassName={LINK_CLASS_NAME}
-        linkActiveClassName={LINK_ACTIVE_CLASS_NAME}
-      />
-    </div>
+    <>
+      <BrowserOnly>{() => <LocalGraph />}</BrowserOnly>
+      <TOC {...props} />
+    </>
   );
 }
 ```
